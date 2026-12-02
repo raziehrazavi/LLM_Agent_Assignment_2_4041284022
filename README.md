@@ -77,7 +77,14 @@ A university assignment that uses Microsoft AutoGen AgentChat to draft, review, 
 
 ## Installation from a fresh checkout
 
-The project was tested with **Python 3.15.2 on macOS ARM64**. Install that Python version, then run these commands from the root of your checkout. Create a local environment per checkout and install the pinned dependencies into it.
+The project was tested with **Python 3.15.2 on macOS ARM64**. Install Git and Python 3.15.2. In your terminal or Windows PowerShell, replace `REPOSITORY_URL` with the project’s clone URL and run the following commands. If you already have a checkout, open its root directory and start with the steps for your operating system.
+
+```text
+git clone "REPOSITORY_URL" story-generator
+cd story-generator
+```
+
+### macOS and Linux
 
 ```sh
 python3.15 -m venv .venv
@@ -93,6 +100,28 @@ if [ ! -e .env ]; then
   (umask 077; cp .env.example .env)
 fi
 ```
+
+### Windows PowerShell
+
+Create the environment with `py -3.15`. If `py` is unavailable, check that `python --version` reports Python 3.15.2 and use `python -m venv .venv` for the first command.
+
+```powershell
+py -3.15 -m venv .venv
+.\.venv\Scripts\python.exe --version
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+if (-not (Test-Path -LiteralPath .env)) {
+    Copy-Item -LiteralPath .env.example -Destination .env
+}
+```
+
+Activation is optional on Windows. To use the shorter `python` commands, you can activate the environment if your PowerShell execution policy permits it. If activation is blocked, use the direct `python.exe` commands shown for Windows.
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Continue to [provider configuration](#provider-configuration) to fill in the local `.env` file.
 
 ## Agent roles
 
@@ -146,7 +175,7 @@ Lists may be empty. `reading_level` is free text so the input can describe a rea
 
 ## CLI
 
-The CLI sends live model requests. With `.venv` active, the required command is
+The CLI sends live model requests. With `.venv` active, the same command works on macOS, Linux, and Windows PowerShell.
 
 ```sh
 python main.py --input input.json --output output.json
@@ -156,6 +185,12 @@ For a public example, run the source-aligned Arad input. This sends live request
 
 ```sh
 python main.py --input examples/public/01_arad.json --output output.json
+```
+
+In Windows PowerShell, you can also run the public example directly through the virtual environment.
+
+```powershell
+.\.venv\Scripts\python.exe main.py --input examples/public/01_arad.json --output output.json
 ```
 
 [`examples/public/`](examples/public/) contains the ten inputs transcribed from the assignment. [`examples/arad_input.json`](examples/arad_input.json) is the archived input used for the comparative runs. [`examples/submission/`](examples/submission/) contains the three final generated outputs for source-aligned Arad, Nika, and Tara. The CLI writes validated UTF-8 JSON with readable Persian to the specified output path. A failure returns a nonzero status and preserves any preexisting output file. The output’s parent directory must exist.
@@ -180,7 +215,13 @@ Each CLI run writes a separate file under `logs/` with the configured `model_id`
 python main.py --input examples/public/01_arad.json --output output.json --trace logs/arad-trace.json
 ```
 
-The trace is a separate, owner-only UTF-8 JSON file. The parent directory must exist. The `calls` list contains numbered agent turns with validated drafts, revision instructions, scores, safety assessments, narration, the final review, reported token usage, finish reasons, and elapsed seconds per call. For a rejected reply, `validation_error` gives a safe diagnostic and `raw_reply` retains the redacted text when available, including on a failed run. `selected_draft` and `final_selection` point to their source call and give the selection reason. The top-level duration covers input processing through client cleanup and excludes file writes.
+In Windows PowerShell without activation, use the same arguments with the virtual environment’s interpreter.
+
+```powershell
+.\.venv\Scripts\python.exe main.py --input examples/public/01_arad.json --output output.json --trace logs/arad-trace.json
+```
+
+The trace is a separate UTF-8 JSON file. The parent directory must exist. On macOS and Linux, the file is created with owner-only permissions. On Windows, keep local traces in a directory accessible only to your user account. The `calls` list contains numbered agent turns with validated drafts, revision instructions, scores, safety assessments, narration, the final review, reported token usage, finish reasons, and elapsed seconds per call. For a rejected reply, `validation_error` gives a safe diagnostic and `raw_reply` retains the redacted text when available, including on a failed run. `selected_draft` and `final_selection` point to their source call and give the selection reason. The top-level duration covers input processing through client cleanup and excludes file writes.
 
 The trace includes the configured model identifier and excludes raw provider payloads, request headers, and original input. Credential-like text and known environment secret values echoed in replies are redacted before writing. Tracing uses the existing calls and leaves the default audit and the five-field story output separate.
 
@@ -197,11 +238,20 @@ The trace includes the configured model identifier and excludes raw provider pay
 
 ## Run offline
 
-Use the existing virtual environment from the project directory.
+Run the commands for your operating system from the project directory. The tests use the virtual environment directly, so activation is optional.
+
+### macOS and Linux
 
 ```sh
 .venv/bin/python -B -m unittest discover -v
 .venv/bin/python -B main.py --help
 ```
 
-The offline tests run the real agent orchestration using replay responses. They verify the call counts, fallbacks, response validation, usage accounting, context isolation, cleanup, and CLI file handling, including trace redaction. `test_connection.py` remains the separate live Phase 1 connectivity check.
+### Windows PowerShell
+
+```powershell
+.\.venv\Scripts\python.exe -B -m unittest discover -v
+.\.venv\Scripts\python.exe -B main.py --help
+```
+
+The offline tests run the real agent orchestration using replay responses. They verify the call counts, fallbacks, response validation, usage accounting, context isolation, cleanup, and CLI file handling, including trace redaction. The file-mode assertions apply on POSIX systems, and the symlink test is skipped if Windows denies symlink creation privileges. `test_connection.py` remains the separate live Phase 1 connectivity check.

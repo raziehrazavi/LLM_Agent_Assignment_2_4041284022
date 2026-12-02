@@ -14,6 +14,10 @@ from tests.test_workflow import EXAMPLE, FINAL_FIELDS, completion, draft, replay
 
 
 class CLITests(unittest.TestCase):
+    def assert_owner_only_mode_on_posix(self, path: Path) -> None:
+        if os.name == "posix":
+            self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+
     def run_cli(self, directory, source, destination, client=None, *, trace=None) -> tuple[int, str, str]:
         out, err = io.StringIO(), io.StringIO()
         workflow = partial(generate_story, client_factory=lambda: client)
@@ -45,14 +49,14 @@ class CLITests(unittest.TestCase):
             text = output.read_text(encoding="utf-8")
             self.assertEqual(set(json.loads(text)), FINAL_FIELDS)
             self.assertIn("عنوان آزمایشی", text)
-            self.assertEqual(output.stat().st_mode & 0o777, 0o600)
+            self.assert_owner_only_mode_on_posix(output)
 
             log_path, = (root / "logs").glob("*.json")
             log_text = log_path.read_text(encoding="utf-8")
             self.assertNotIn("آراد", log_text)
             self.assertNotIn("public-example-01", log_text)
             self.assertNotIn("متن آزمایشی", log_text)
-            self.assertEqual(log_path.stat().st_mode & 0o777, 0o600)
+            self.assert_owner_only_mode_on_posix(log_path)
             log = json.loads(log_text)
             self.assertEqual(log["termination_reason"], "completed")
             self.assertEqual(log["tokens"]["reported_total_tokens"], 72)
@@ -112,7 +116,7 @@ class CLITests(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertIn("Use only fictional child information", stderr)
             trace = json.loads(trace_path.read_text(encoding="utf-8"))
-            self.assertEqual(trace_path.stat().st_mode & 0o777, 0o600)
+            self.assert_owner_only_mode_on_posix(trace_path)
             self.assertEqual(len(client.create_calls), 6)
             self.assertEqual([call["number"] for call in trace["calls"]], list(range(1, 7)))
             self.assertEqual([call["agent"] for call in trace["calls"]],
@@ -223,7 +227,12 @@ class CLITests(unittest.TestCase):
             root = Path(directory)
             output, trace_path = root / "output.json", root / "trace.json"
             output.write_text("prior file", encoding="utf-8")
-            trace_path.symlink_to(output)
+            try:
+                trace_path.symlink_to(output)
+            except OSError as error:
+                if os.name == "nt" and getattr(error, "winerror", None) == 1314:
+                    self.skipTest("The Windows account lacks permission to create symlinks.")
+                raise
 
             code, _, stderr = self.run_cli(root, EXAMPLE, output, trace=trace_path)
 
