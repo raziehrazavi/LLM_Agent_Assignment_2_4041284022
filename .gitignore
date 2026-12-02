@@ -1,0 +1,37 @@
+.venv/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+.envrc
+secrets/
+.secrets/
+credentials.json
+secrets.json
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local CLI output
+/output.json
+
+# Local workflow audits and reviewed fictional submission traces
+/logs/*
+!/logs/.gitkeep
+!/logs/arad_trace_v2.json
+!/logs/arad_lite_optimized_trace.json
+!/logs/arad_sol_optimized_trace.json
+!/logs/arad_sol_final_20261202_trace.json
+!/logs/nika_sol_final_20261202_trace.json
+!/logs/tara_sol_final_20261202_trace.json
+
+.DS_Store

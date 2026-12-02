@@ -1,0 +1,18 @@
+{
+  "story_id": "public-example-01",
+  "child": {
+    "first_name": "آراد",
+    "age": 7,
+    "interests": ["فضا", "دایناسورها"],
+    "favorite_character": "یک ربات مهربان",
+    "reading_level": "ابتدایی"
+  },
+  "story_request": {
+    "theme": "دوستی و همکاری",
+    "moral": "با گوش دادن به دوستانمان و همکاری با هم می‌توانیم مشکلات را حل کنیم.",
+    "setting": "یک ایستگاه فضایی",
+    "target_word_count": 450,
+    "must_include": ["یک دایناسور کوچک", "پایانی امیدوارکننده"],
+    "avoid": []
+  }
+}

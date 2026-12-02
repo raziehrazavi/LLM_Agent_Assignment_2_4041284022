@@ -1,0 +1,155 @@
+{
+  "model_id": "gpt-6.2-sol",
+  "termination_reason": "completed",
+  "calls": [
+    {
+      "number": 1,
+      "agent": "Author",
+      "stage": "draft",
+      "version": 1,
+      "status": "validated",
+      "input_tokens": 1061,
+      "output_tokens": 481,
+      "finish_reason": "stop",
+      "validation_error": null,
+      "elapsed_seconds": 8.166333749999467,
+      "response": {
+        "title": "راه آبیِ لاک‌پشت",
+        "story": "یک تکه کاغذ خیس چرخید و جلوی پنجرهٔ خانهٔ نیکا چسبید. خانهٔ نیکا در شهری زیر آب بود. او از پشت پنجره دید که لاک‌پشت دریایی روی سنگ آبی نشسته و پاهایش را تکان می‌دهد. وقت شنای صبح بود، اما راه باریکش پر از کاغذ و لیوان خالی شده بود.\nنیکا سبدش را برداشت. یک لیوان را از کنار سنگ برداشت، اما تا برگشت، آب لیوان دیگری را به همان‌جا برد. لاک‌پشت گردنش را دراز کرد. گفت: «ببین نیکا! آب همه را به طرف دو سنگ زرد می‌برد.»\nنیکا به دو سنگ نگاه کرد. فاصلهٔ آن‌ها درست به اندازهٔ سبدش بود. می‌توانست سبد را همان‌جا نگه دارد، اما چه کسی زباله‌های کنار خانه‌ها را جمع می‌کرد؟ نیکا به ماهی‌های رنگارنگ صدا زد: «می‌آیید کمک کنید؟»\nماهی قرمز کاغذهای کنار پنجره‌ها را نشان داد. ماهی زرد لیوان‌های روی شن را پیدا کرد. نیکا زباله‌ها را یکی‌یکی در سبد گذاشت. بعد لاک‌پشت سبد را جلوی دو سنگ نگه داشت تا نیکا آخرین کاغذ شناور را هم بگیرد. کاغذ نزدیک بود از کنار سبد رد شود. نیکا دستش را دراز کرد و آن را گرفت.\nبا هم سبد را تا سطل زبالهٔ شهر بردند و خالی کردند. بعد لاک‌پشت از راه آبی‌اش گذشت. این بار کنار سنگ آبی نایستاد. برگشت و گفت: «نیکا، از راه تازه‌تمیزمان تا خانه مسابقه بدهیم؟» نیکا خندید. ماهی‌ها هم پشت سرشان راه افتادند.",
+        "moral": "با همکاری می‌توانیم دریا را پاک نگه داریم."
+      }
+    },
+    {
+      "number": 2,
+      "agent": "Editor",
+      "stage": "draft_review",
+      "version": 1,
+      "status": "validated",
+      "input_tokens": 2665,
+      "output_tokens": 158,
+      "finish_reason": "stop",
+      "validation_error": null,
+      "elapsed_seconds": 2.950239584000883,
+      "response": {
+        "decision": "APPROVE",
+        "score": 95,
+        "safety": {
+          "safe": true,
+          "reason": "نیکا، لاک‌پشت و ماهی‌ها با هم زباله‌ها را جمع می‌کنند و در سطل شهر می‌ریزند؛ پیام مراقبت از دریا در کارهایشان دیده می‌شود."
+        },
+        "usable": true,
+        "issues": [],
+        "revision_instructions": []
+      }
+    },
+    {
+      "number": 3,
+      "agent": "Storyteller",
+      "stage": "narration",
+      "version": 1,
+      "status": "validated",
+      "input_tokens": 1380,
+      "output_tokens": 482,
+      "finish_reason": "stop",
+      "validation_error": null,
+      "elapsed_seconds": 5.986196666999604,
+      "response": {
+        "title": "راه آبیِ لاک‌پشت",
+        "story": "یک تکه کاغذ خیس توی آب چرخید و به پنجرهٔ نیکا چسبید. خانهٔ نیکا در شهری زیر آب بود. نیکا از پنجره بیرون را نگاه کرد. لاک‌پشت دریایی روی سنگ آبی نشسته بود و پاهایش را تکان می‌داد. وقت شنای صبح بود، ولی راه باریک لاک‌پشت پر از کاغذ و لیوان خالی بود.\nنیکا سبدش را برداشت و یک لیوان از کنار سنگ برداشت. تا برگشت، آب یک لیوان دیگر را به همان‌جا آورد! لاک‌پشت گردنش را دراز کرد و گفت: «نیکا، نگاه کن! آب زباله‌ها رو به طرف اون دو تا سنگ زرد می‌بره.»\nسبد درست بین دو سنگ جا می‌شد. نیکا می‌توانست آن را همان‌جا نگه دارد. اما آن وقت چه کسی زباله‌های کنار خانه‌ها را جمع می‌کرد؟ نیکا ماهی‌های رنگارنگ را صدا زد: «می‌آیید کمک کنید؟»\nماهی قرمز کاغذهای کنار پنجره‌ها را نشان داد. ماهی زرد لیوان‌ها را روی شن پیدا کرد. نیکا همه را یکی‌یکی توی سبد گذاشت. بعد لاک‌پشت سبد را جلوی دو سنگ نگه داشت. یک تکه کاغذ مانده بود. داشت از کنار سبد رد می‌شد که نیکا دستش را دراز کرد و گرفتش!\nبا هم سبد را تا سطل زبالهٔ شهر بردند و خالی کردند. لاک‌پشت توی راه آبی‌اش شنا کرد. این بار کنار سنگ آبی نایستاد. برگشت و گفت: «نیکا، حالا که راه تمیزه، تا خونه مسابقه بدیم؟» نیکا خندید و پا زد. ماهی‌ها هم پشت سرشان شنا کردند.",
+        "moral": "با همکاری می‌توانیم دریا را پاک نگه داریم."
+      }
+    },
+    {
+      "number": 4,
+      "agent": "Editor",
+      "stage": "final_review",
+      "version": 1,
+      "status": "validated",
+      "input_tokens": 3145,
+      "output_tokens": 149,
+      "finish_reason": "stop",
+      "validation_error": null,
+      "elapsed_seconds": 4.223899624999831,
+      "response": {
+        "decision": "APPROVE",
+        "score": 95,
+        "safety": {
+          "safe": true,
+          "reason": "نیکا، لاک‌پشت و ماهی‌ها با تقسیم کار دریا را تمیز می‌کنند و پیام همکاری را در عمل نشان می‌دهند."
+        },
+        "usable": true,
+        "issues": [],
+        "revision_instructions": [],
+        "preserves_story": true
+      }
+    }
+  ],
+  "events": [
+    {
+      "event": "draft",
+      "after_call": 1,
+      "version": 1,
+      "stage": "draft",
+      "word_count": 225
+    },
+    {
+      "event": "review",
+      "after_call": 2,
+      "version": 1,
+      "stage": "draft_review",
+      "decision": "APPROVE",
+      "score": 95,
+      "safe": true,
+      "usable": true,
+      "issue_categories": [],
+      "revision_instruction_count": 0,
+      "preserves_story": null
+    },
+    {
+      "event": "selection",
+      "after_call": 2,
+      "version": 1,
+      "approved": true,
+      "reason": "editor_approval"
+    },
+    {
+      "event": "draft",
+      "after_call": 3,
+      "version": 1,
+      "stage": "narration",
+      "word_count": 227
+    },
+    {
+      "event": "review",
+      "after_call": 4,
+      "version": 1,
+      "stage": "final_review",
+      "decision": "APPROVE",
+      "score": 95,
+      "safe": true,
+      "usable": true,
+      "issue_categories": [],
+      "revision_instruction_count": 0,
+      "preserves_story": true
+    }
+  ],
+  "tokens": {
+    "reported_input_tokens": 8251,
+    "reported_output_tokens": 1270,
+    "reported_total_tokens": 9521,
+    "calls_with_usage": 4,
+    "complete": true
+  },
+  "elapsed_seconds": 21.347060375001092,
+  "selected_draft": {
+    "version": 1,
+    "call": 1,
+    "approved": true,
+    "reason": "editor_approval"
+  },
+  "final_selection": {
+    "source": "Storyteller",
+    "call": 3,
+    "reason": "final_review_approved"
+  }
+}

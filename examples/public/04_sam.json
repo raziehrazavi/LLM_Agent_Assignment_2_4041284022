@@ -1,0 +1,18 @@
+{
+  "story_id": "public_04",
+  "child": {
+    "first_name": "سام",
+    "age": 6,
+    "interests": ["حیوانات جنگل", "خرگوش", "خرس"],
+    "favorite_character": "خرگوش",
+    "reading_level": "ساده، متناسب با ۶ سال"
+  },
+  "story_request": {
+    "theme": "بخشندگی و غلبه بر حسادت",
+    "moral": "با بخشندگی می‌توانیم به جای حسادت، از شادی دیگران خوشحال شویم.",
+    "setting": "جنگل رنگارنگ",
+    "target_word_count": 325,
+    "must_include": ["خرگوش", "خرس", "پایان آرام و امیدوارکننده"],
+    "avoid": []
+  }
+}
